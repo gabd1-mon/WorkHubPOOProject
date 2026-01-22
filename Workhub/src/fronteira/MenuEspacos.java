@@ -9,6 +9,7 @@ public class MenuEspacos {
 
     public void exibirMenu(AdministradorSistema admin, Scanner scanner) {
         System.out.println("\n--- GESTÃO DE ESPAÇOS ---");
+     //Falta criar Cadastrar Sala Reuniao e
         System.out.println("1. Cadastrar Estação de Trabalho");
         System.out.println("2. Listar Espaços");
         System.out.println("3. Voltar");

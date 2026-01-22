@@ -52,18 +52,15 @@ public class AdministradorSistema {
         return repoEspacos.buscarPorId(id);
     }
 
-    // --- O CÉREBRO: Realizar Reserva com Validação ---
+
     public void realizarReserva(Reserva novaReserva) throws Exception {
 
-        // Regra de Negócio: Verificar se o espaço já está ocupado naquele horário
-        // Percorre todas as reservas que já existem
         for (Reserva rExistente : repoReservas.listarTodas()) {
 
-            // 1. É o mesmo espaço?
+
             if (rExistente.getEspaco().getId() == novaReserva.getEspaco().getId()) {
 
-                // 2. Os horários batem? (Lógica de Interseção de datas)
-                // Se (NovoInicio < AntigoFim) E (NovoFim > AntigoInicio), então cruza!
+
                 boolean choqueHorario = novaReserva.getDataHoraInicio().isBefore(rExistente.getDataHoraFim()) &&
                         novaReserva.getDataHoraFim().isAfter(rExistente.getDataHoraInicio());
 
@@ -73,7 +70,7 @@ public class AdministradorSistema {
             }
         }
 
-        // Se passou pelo loop sem dar erro, pode salvar!
+
         repoReservas.cadastrar(novaReserva);
     }
 
@@ -85,12 +82,11 @@ public class AdministradorSistema {
         repoReservas.remover(id);
     }
 
-    // --- MÉTODOS DE RELATÓRIOS ---
+
 
     // 1. Calcular Faturamento Total
     public double calcularFaturamentoTotal() {
         double total = 0;
-        // Percorre todas as reservas e soma o valor final de cada uma
         for (Reserva r : repoReservas.listarTodas()) {
             total += r.calcularValorTotal();
         }
@@ -102,7 +98,6 @@ public class AdministradorSistema {
         List<Reserva> listaFiltrada = new ArrayList<>();
 
         for (Reserva r : repoReservas.listarTodas()) {
-            // Se o CPF da reserva for igual ao CPF buscado, adiciona na lista
             if (r.getCliente().getCpf().equals(cpf)) {
                 listaFiltrada.add(r);
             }
@@ -110,11 +105,10 @@ public class AdministradorSistema {
         return listaFiltrada;
     }
 
-    // 3. Relatório de Espaço Mais Utilizado (Extra para nota máxima!)
+    // 3. Relatório de Espaço Mais Utilizado
     public String gerarRelatorioOcupacao() {
         String relatorio = "";
 
-        // Vamos percorrer cada espaço cadastrado
         for (Espaco e : repoEspacos.listarTodos()) {
             int contagem = 0;
             // Para cada espaço, conta quantas vezes ele aparece nas reservas

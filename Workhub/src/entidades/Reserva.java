@@ -11,7 +11,7 @@ public class Reserva implements Serializable {
 
 
 
-    // Atributos principais
+
     private int id;
     private Cliente cliente;
     private Espaco espaco;

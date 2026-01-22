@@ -9,18 +9,17 @@ import excecoes.*;
 
 public class RepositorioEspacos {
 
-    // Armazena qualquer filho de Espaco (EstacaoTrabalho, SalaReuniao, etc.)
-    // Chave: ID (Integer) | Valor: Objeto Espaco
+
+    // Chave: ID | Vaor: Objeto Espaco
     private HashMap<Integer, Espaco> espacos;
     private final String ARQUIVO = "espacos.dat";
 
     public RepositorioEspacos() {
         this.espacos = new HashMap<>();
-        carregarDados(); // Tenta ler o arquivo ao iniciar
+        carregarDados();
     }
 
     public void cadastrar(Espaco e) throws Exception {
-        // Verifica se já existe um espaço com esse ID
         if (espacos.containsKey(e.getId())) {
             throw new EspacoJaCadastradoException(e.getId());
         }
@@ -39,7 +38,6 @@ public class RepositorioEspacos {
         return new ArrayList<>(espacos.values());
     }
 
-    // --- Parte de Arquivos (Igualzinho ao Slide Aula 15) ---
 
     private void salvarDados() {
         try {

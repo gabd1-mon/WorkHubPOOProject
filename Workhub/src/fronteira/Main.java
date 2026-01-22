@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class Main {
 
-    // Instância única do sistema (O Cérebro)
+
     private static AdministradorSistema admin = new AdministradorSistema();
     private static Scanner scanner = new Scanner(System.in);
 
@@ -45,7 +45,7 @@ public class Main {
                     break;
                 case "0":
                     System.out.println("Salvando dados e encerrando...");
-                    return; // Sai do programa
+                    return;
                 default:
                     System.out.println("Opção inválida!");
             }

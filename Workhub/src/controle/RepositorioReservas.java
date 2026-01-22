@@ -8,7 +8,7 @@ import java.util.List;
 
 public class RepositorioReservas {
 
-    // Chave: ID da Reserva (Integer) | Valor: Objeto Reserva
+    // Chave: ID da Reserva | Valor: Objeto Reserva
     private HashMap<Integer, Reserva> reservas;
     private final String ARQUIVO = "reservas.dat";
 
@@ -36,11 +36,8 @@ public class RepositorioReservas {
             throw new Exception("Reserva não encontrada para cancelamento.");
         }
         reservas.remove(id);
-        salvarDados(); // Atualiza o arquivo removendo a reserva
+        salvarDados();
     }
-
-    // --- Persistência (Igual aos anteriores) ---
-
     private void salvarDados() {
         try {
             FileOutputStream fos = new FileOutputStream(ARQUIVO);
