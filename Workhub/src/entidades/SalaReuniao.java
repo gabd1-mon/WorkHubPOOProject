@@ -1,10 +1,11 @@
 package entidades;
 
 public class SalaReuniao extends Espaco {
+    private int capacidade;
 
-
-    public SalaReuniao(int id, String nome, double valorHora) {
+    public SalaReuniao(int id, String nome, double valorHora, int  capacidade) {
         super(id, nome, valorHora);
+        this.capacidade = capacidade;
     }
 
     @Override
@@ -14,6 +15,6 @@ public class SalaReuniao extends Espaco {
 
     @Override
     public String getDescricaoCompleta() {
-        return super.toString() + " | Tipo: " + getTipo();
+        return super.toString() + " Tipo: " + getTipo() + "Capacidade: " + capacidade;
     }
 }

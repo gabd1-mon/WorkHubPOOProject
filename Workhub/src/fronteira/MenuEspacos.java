@@ -1,44 +1,56 @@
 package fronteira;
 
 import controle.AdministradorSistema;
-import entidades.Espaco;
-import entidades.EstacaoTrabalho;
+import entidades.*;
 import java.util.Scanner;
 
 public class MenuEspacos {
 
     public void exibirMenu(AdministradorSistema admin, Scanner scanner) {
         System.out.println("\n--- GESTÃO DE ESPAÇOS ---");
-     //Falta criar Cadastrar Sala Reuniao e
         System.out.println("1. Cadastrar Estação de Trabalho");
-        System.out.println("2. Listar Espaços");
-        System.out.println("3. Voltar");
+        System.out.println("2. Cadastrar Sala de Reunião");
+        System.out.println("3. Listar Espaços");
+        System.out.println("4. Voltar");
         System.out.print("Escolha: ");
 
         String op = scanner.nextLine();
 
         try {
-            if (op.equals("1")) {
+            if (op.equals("1") || op.equals("2")) {
                 System.out.print("ID (Número): ");
                 int id = Integer.parseInt(scanner.nextLine());
-                System.out.print("Nome: ");
+
+                System.out.print("Nome do Espaço: ");
                 String nome = scanner.nextLine();
+
                 System.out.print("Valor por Hora: ");
                 double valor = Double.parseDouble(scanner.nextLine());
 
-                // Aqui estamos criando uma Estação, mas poderíamos criar Menu para SalaReuniao também
-                Espaco e = new EstacaoTrabalho(id, nome, valor);
-                admin.cadastrarEspaco(e);
-                System.out.println(">> Sucesso: Espaço criado!");
+                if (op.equals("1")) {
+                    Espaco e = new EstacaoTrabalho(id, nome, valor);
+                    admin.cadastrarEspaco(e);
+                    System.out.println(">> Sucesso: Estação de Trabalho criada!");
 
-            } else if (op.equals("2")) {
+                } else {
+                    System.out.print("Capacidade de Pessoas: ");
+                    int capacidade = Integer.parseInt(scanner.nextLine());
+
+                    Espaco sala = new SalaReuniao(id, nome, valor, capacidade);
+                    admin.cadastrarEspaco(sala);
+                    System.out.println(">> Sucesso: Sala de Reunião criada!");
+                }
+
+            } else if (op.equals("3")) {
                 System.out.println("\n--- Lista de Espaços ---");
+                // Aqui o Polimorfismo brilha: ele lista Estações e Salas misturadas
                 for (Espaco e : admin.listarEspacos()) {
                     System.out.println(e.getDescricaoCompleta());
                 }
             }
+
         } catch (NumberFormatException e) {
-            System.out.println(">> Erro: Digite um número válido para ID ou Valor.");
+            System.out.println(">> Erro: Digite números válidos para ID, Valor ou Capacidade.");
         } catch (Exception e) {
             System.out.println(">> ERRO: " + e.getMessage());
         }

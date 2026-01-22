@@ -32,7 +32,6 @@ public class AdministradorSistema {
     public Cliente buscarCliente(String cpf) {
        Cliente c = repoClientes.buscarPorCpf(cpf);
         if (c == null) {
-            // AQUI ESTÁ O SEGREDO: Se não achou, LANÇA O ERRO!
             throw new ClienteNaoEncontradoException(cpf);
         }
 
