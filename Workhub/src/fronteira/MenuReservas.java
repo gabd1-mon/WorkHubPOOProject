@@ -1,9 +1,9 @@
 package fronteira;
 
 import controle.AdministradorSistema;
-import entidades.Cliente;
-import entidades.Espaco;
-import entidades.Reserva;
+import entidades.*;
+
+import java.sql.SQLOutput;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
@@ -59,6 +59,35 @@ public class MenuReservas {
             int idReserva = (int)(Math.random() * 10000); // Gera número entre 0 e 9999
 
             Reserva r = new Reserva(idReserva, cliente, espaco, inicio, fim);
+
+            boolean adicionando = true;
+            while (adicionando) {
+                System.out.println("\n--- SERVIÇOS ADICIONAIS ---");
+                System.out.println("1. Café Preimium");
+                System.out.println("2. Armario");
+                System.out.println("0. Encerrar e Salvar Reserva");
+                System.out.print("Escolha: ");
+                String opServico = scanner.nextLine();
+
+                if (opServico.equals("1")) {
+                    System.out.print("Quantas pessoas vão tomar café? ");
+                    int qtd = Integer.parseInt(scanner.nextLine());
+                    r.adicionarServico(new CafePremium(qtd));
+                    System.out.println(">> Café adicionado!");
+
+                } else if (opServico.equals("2")) {
+                    System.out.print("Quantos dias de uso do armário? ");
+                    int dias = Integer.parseInt(scanner.nextLine());
+                    r.adicionarServico(new Armario(dias));
+                    System.out.println(">> Armário adicionado!");
+
+                } else if (opServico.equals("0")) {
+                    adicionando = false;
+                } else {
+                    System.out.println("Opção inválida.");
+                }
+            }
+
             admin.realizarReserva(r);
 
             // Mostra o "Ticket" para o usuário
@@ -70,8 +99,6 @@ public class MenuReservas {
             System.out.println(">> FALHA NA RESERVA: " + e.getMessage());
         }
     }
-
-
     private void cancelarReserva(AdministradorSistema admin, Scanner scanner) {
         System.out.println("\n--- CANCELAR RESERVA ---");
         System.out.print("Digite o ID da Reserva que deseja cancelar: ");
