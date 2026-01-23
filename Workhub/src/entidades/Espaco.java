@@ -16,7 +16,7 @@ public abstract class Espaco implements Serializable {
         this.id = id;
         this.nome = nome;
         this.valorHora = valorHora;
-        this.disponivel = true; // Todo espaço começa livre por padrão
+        this.disponivel = true;
     }
 
 

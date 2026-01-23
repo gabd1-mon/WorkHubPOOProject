@@ -28,28 +28,20 @@ public class Reserva implements Serializable {
         this.espaco = espaco;
         this.dataHoraInicio = inicio;
         this.dataHoraFim = fim;
-        this.servicos = new ArrayList<>(); // Começa com a lista vazia
+        this.servicos = new ArrayList<>();
     }
 
-    // --- Métodos de Negócio ---
 
-    // Adiciona um serviço extra na lista
     public void adicionarServico(ServicoAdicional servico) {
         this.servicos.add(servico);
     }
 
-    // O método mais importante: CALCULAR A CONTA
+
     public double calcularValorTotal() {
         // 1. Calcula quantas horas ficou (diferença entre fim e inicio)
         long horas = ChronoUnit.HOURS.between(dataHoraInicio, dataHoraFim);
-
-        // Regra de segurança: Se ficou menos de 1 hora, cobra 1 hora cheia
         if (horas < 1) horas = 1;
-
-        // 2. Custo do Espaço
         double custoEspaco = horas * espaco.getValorHora();
-
-        // 3. Soma os Serviços Extras
         double custoServicos = 0;
         for (ServicoAdicional s : servicos) {
             custoServicos += s.getValor();
@@ -58,7 +50,6 @@ public class Reserva implements Serializable {
         return custoEspaco + custoServicos;
     }
 
-    // --- Getters ---
 
     public int getId() { return id; }
     public Cliente getCliente() { return cliente; }

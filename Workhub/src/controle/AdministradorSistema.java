@@ -64,7 +64,7 @@ public class AdministradorSistema {
                         novaReserva.getDataHoraFim().isAfter(rExistente.getDataHoraInicio());
 
                 if (choqueHorario) {
-                    throw new Exception("Erro: O espaço já está reservado para este horário!");
+                    throw new EspacoIndisponivelException();
                 }
             }
         }
@@ -74,6 +74,7 @@ public class AdministradorSistema {
     }
 
     public List<Reserva> listarReservas() {
+
         return repoReservas.listarTodas();
     }
 
