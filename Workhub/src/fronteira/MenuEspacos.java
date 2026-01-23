@@ -11,8 +11,9 @@ public class MenuEspacos {
         System.out.println("1. Cadastrar Estação de Trabalho");
         System.out.println("2. Cadastrar Sala de Reunião");
         System.out.println("3. Sala Privada");
-        System.out.println("4. Listar Espaços");
-        System.out.println("5. Voltar");
+        System.out.println("4. Cadastrar Auditorio");
+        System.out.println("5. Listar Espaços");
+        System.out.println("6. Voltar");
         System.out.print("Escolha: ");
 
         String op = scanner.nextLine();
@@ -41,14 +42,19 @@ public class MenuEspacos {
                     admin.cadastrarEspaco(sala);
                     System.out.println(">> Sucesso: Sala de Reunião criada!");
                 }
-                else if (op.equals("3")) {
+                if (op.equals("3")) {
                     Espaco salaPri = new SalaPrivada(id, nome, valor);
                     admin.cadastrarEspaco(salaPri);
                     System.out.println(">> Sucesso: Sala Privada criada!");
 
                 }
+                else if (op.equals("4")) {
+                    Espaco auditorio = new Auditorio(id, nome, valor);
+                    admin.cadastrarEspaco(auditorio);
+                    System.out.println(">> Sucesso: Auditorio criada!");
+                }
 
-            } else if (op.equals("4")) {
+            } else if (op.equals("5")) {
                 System.out.println("\n--- Lista de Espaços ---");
                 // Aqui o Polimorfismo brilha: ele lista Estações e Salas misturadas
                 for (Espaco e : admin.listarEspacos()) {
